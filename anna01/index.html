@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Anna Polani　WebAR彫刻 三作品｜SEKI SHIKYO ART LAB</title>
 <meta name="description" content="">
-<meta name="robots" content="noindex">
 <style>
 :root{--ink:#f3efe6;--sub:#b9b2a3;--line:rgba(243,239,230,.18);--panel:rgba(20,19,17,.92);--acc:#d9b45a;--bg:#141311}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","PingFang SC","Hiragino Sans","Helvetica Neue",Arial,sans-serif;overflow:hidden}
@@ -122,7 +121,7 @@ html.embed .tb{background:rgba(14,13,12,.82);border-color:rgba(243,239,230,.3)}
   <h3 id="a-introH"></h3><p id="a-intro"></p>
   <h3 id="a-bioH"></h3>
   <div class="bio"><img src="assets/portrait.jpg" id="a-portrait" alt=""><div><p id="a-bio"></p><p><a class="lnk" href="https://annapolani.com" target="_blank" rel="noopener" id="a-site"></a></p></div></div>
-  <div class="foot"><div id="a-org2"></div><div id="a-contact"></div><div id="a-sound"></div><div><a href="https://www.no-art.jp/exhibitions/online" target="_top" id="a-back"></a></div></div>
+  <div class="foot"><div id="a-org2"></div><div id="a-contact"></div><div id="a-sound"></div><div><a href="https://www.no-art.jp/exhibitions/online" target="_blank" rel="noopener" id="a-back"></a></div></div>
 </div></div>
 <div class="modal" id="m-how" role="dialog"><div class="mbox">
   <button class="x" data-close>×</button>
@@ -131,10 +130,10 @@ html.embed .tb{background:rgba(14,13,12,.82);border-color:rgba(243,239,230,.3)}
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="i18n.js?v=5"></script>
+<script src="i18n.js?v=6"></script>
 <script>
 (function(){
-const PREVIEW = true;
+const PREVIEW = false;
 const T = window.AP_TEXT, W = window.AP_WORKS;
 const Q = new URLSearchParams(location.search); const EMBED = Q.has('embed') || /(^|[#-])embed/.test(location.hash) || (window.self!==window.top);
 if(EMBED){ document.documentElement.classList.add('embed'); const rf=document.referrer||''; if(!Q.get('lang')) Q.set('lang', /\/zh(\/|$)/.test(rf)?'zh':/\/en(\/|$)/.test(rf)?'en':'ja'); } const HS=(location.hash||'').slice(1).split('-'); if(!Q.get('work')&&['piko','thistle','rebirth'].includes(HS[0])) Q.set('work',HS[0]); if(!Q.get('lang')&&['ja','zh','en'].includes(HS[1]||HS[0])) Q.set('lang',HS[1]||HS[0]);
