@@ -315,7 +315,7 @@ function buildRoom(idx){
  for(let i=0;i<GX;i++)for(let j=0;j<GZ;j++){const x=-RX+(i+.5)*CELL,z=-RZ+(j+.5)*CELL;let b=x<-RX+0.4||x>RX-0.4||z<-RZ+0.4||z>RZ-0.4;if(!b)for(const q of R.rects)if(x>q[0]&&x<q[1]&&z>q[2]&&z<q[3]){b=true;break}bl[i+j*GX]=b?1:0}
  Object.assign(R,{CELL,GX,GZ,bl});
  // visitor start
- const st=nearestFree(...toCell(RX-1.4,RZ-1.2));const[wx,wz]=toWorld(...st);visitor.position.set(wx,0,wz);route=[];pending=null;lastArrive=null;marker.material.opacity=0;
+ const st=nearestFree(...toCell(0,RZ*0.15));const[wx,wz]=toWorld(...st);visitor.position.set(wx,0,wz);route=[];pending=null;lastArrive=null;marker.material.opacity=0;
  target.set(0,0.8,0);azim=azimGoal=Math.PI/4;setISO();camera.position.copy(target).add(ISO);overviewZoom=Math.min(1,10.5/Math.max(RX*1.15,RZ*1.6));camera.zoom=overviewZoom;camera.updateProjectionMatrix();
  R.outer.forEach(o=>o.h=WH);
 }
